@@ -1,0 +1,26 @@
+[
+  {
+    "person_number": 1,
+    "confidence": 0.867,
+    "foot_pixel": [
+      1429.0,
+      1057.4
+    ],
+    "court_position_meters": {
+      "x": 2.03,
+      "y": 24.16
+    }
+  },
+  {
+    "person_number": 2,
+    "confidence": 0.661,
+    "foot_pixel": [
+      904.2,
+      291.7
+    ],
+    "court_position_meters": {
+      "x": 3.61,
+      "y": -13.73
+    }
+  }
+]
