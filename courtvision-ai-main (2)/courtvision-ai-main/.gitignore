@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# Local video and generated analysis files
+data/
+outputs/
+
+# Downloaded Ultralytics AI model files
+*.pt
+# Downloaded model checkpoints
+*.pth

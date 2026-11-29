@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f2">
+<meta name="description" content="CourtVision AI — a standalone interactive tennis movement analytics design prototype.">
+<title>CourtVision AI — See what moves your game.</title>
+<!-- Compiled Tailwind CSS is embedded here so this file works offline. -->
+<style id="tailwind-css">
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --spacing: 0.25rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --font-weight-semibold: 600;
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-font-weight: initial;
+    }
+  }
+}
+
+</style>
+<style>
+:root{--paper:#f5f6f2;--ink:#18332c;--muted:#5d7068;--line:#dce3db;--lime:#d4f96c;--teal:#177864;--dark:#153c32}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input{ -webkit-tap-highlight-color:transparent}button,a{transition:background .2s,transform .2s,color .2s}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{text-decoration:none;color:inherit}button,input{font:inherit}
+:focus-visible{outline:3px solid #177864;outline-offset:4px}::selection{background:#c9e99d}
+.shell{max-width:1360px;width:calc(100% - 80px);margin-inline:auto}
+.site-header{height:92px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:750;font-size:21px;letter-spacing:-.8px}.brand-mark{width:33px;height:33px;background:var(--ink);color:var(--lime);border-radius:50%;padding:6px}.brand sup{color:var(--teal);font-size:10px;letter-spacing:0;margin-left:3px}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:13px;font-weight:600;color:#4c6259}.nav-links a:hover{color:#13765e}.nav-links a{padding-block:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 20px;border-radius:9px;font-size:13px;font-weight:700;line-height:1.3;border:1px solid transparent}.btn:hover{transform:translateY(-2px)}.btn-dark{background:var(--ink);color:white}.btn-dark:hover{background:#2d5447}.btn-lime{background:var(--lime);color:var(--ink)}.btn-quiet{background:transparent;border-color:#bdccc1}.btn-quiet:hover{background:#ffffff80}.btn-small{padding:11px 16px;font-size:12px}
+.hero-surface{border:1px solid #d8e3d7;border-radius:26px;overflow:hidden;background:#e8efe4;position:relative}
+.hero-main{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:center;padding:48px 38px 38px}
+.hero-copy{max-width:480px;padding:0 0 4px 9px}
+.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid #bccfba;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:600;background:#f6f9efb3;white-space:nowrap}.dot{width:5px;height:5px;border-radius:50%;background:#27826a;display:inline-block}
+h1{font-size:clamp(40px,4.55vw,66px);letter-spacing:-3px;line-height:1.04;font-weight:600;margin:24px 0 20px}h1 em{font-style:normal;color:#437f62}.hero-description{max-width:370px;font-size:15px;line-height:1.8;color:#4f685c}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 21px}.hero-note{display:flex;align-items:center;gap:8px;font-size:10px;line-height:1.6;color:#506b5d}.hero-note svg{width:14px;height:14px}
+.preview-wrap{min-width:0;position:relative;padding:11px;border-radius:19px;background:#d0ddcf;border:1px solid #c4d4c3;box-shadow:0 18px 36px -25px #1d443c80}
+.workspace{background:#f9fbf6;border-radius:11px;overflow:hidden;box-shadow:0 2px 8px #19362918}
+.workspace-top{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;border-bottom:1px solid var(--line)}
+.workspace-title{font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}.workspace-sub{font-size:9px;color:#718479;margin-top:3px}.sample{font-size:9px;background:#f0f3ed;padding:5px 8px;border-radius:5px;color:#52695c;white-space:nowrap}
+.mode-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;background:#f8faf5}.segmented{display:inline-flex;padding:3px;border-radius:6px;background:#e8ede5}.segmented button{border:0;padding:5px 9px;color:#627369;border-radius:4px;font-size:9px;font-weight:600}.segmented button[aria-pressed="true"]{background:white;color:var(--ink);box-shadow:0 1px 3px #00000010}.rally-number{font-size:9px;letter-spacing:.09em;font-family:monospace;color:#627469}
+.court-stage{position:relative;overflow:hidden;background:#315d52}.court-stage>svg{display:block;width:100%;aspect-ratio:1.8}.tracking-label{position:absolute;top:12px;left:12px;background:#16382adb;color:#f0f7e9;border:1px solid #ffffff30;border-radius:5px;padding:5px 7px;font-size:8px;letter-spacing:.04em;display:flex;gap:6px;align-items:center}.tracking-label .dot{background:var(--lime)}.view-tag{position:absolute;bottom:10px;right:12px;color:#f3f5ef;font-size:8px;letter-spacing:.12em;text-shadow:0 1px 2px #000}
+.player{transition:transform .65s ease}.ball{transition:transform .65s ease}.overlay-hidden{display:none}
+.replay-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}.play{border:0;color:white;background:var(--ink);width:27px;height:27px;flex-shrink:0;border-radius:50%;font-size:10px}.replay-bar input{width:100%;min-width:0;accent-color:#327d62;height:3px}.time-label{font-size:9px;white-space:nowrap;color:#576f62;font-family:monospace}.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 5px}.mini-stat{padding:0 13px;border-right:1px solid var(--line)}.mini-stat:last-child{border:0}.mini-stat>span{font-size:9px;color:#617469;display:block}.mini-stat strong{font-size:23px;font-weight:600;letter-spacing:-.8px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}.mini-stat small{font-size:10px;font-weight:400;letter-spacing:0;color:#65776b;margin-left:3px}.preview-caption{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#536f5f;margin:10px 3px 1px;gap:10px}
+.hero-pulse{background:#f8faf3b3;border-top:1px solid #cedbca;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:20px;align-items:center;padding:22px 46px}.pulse-intro{display:flex;align-items:center;gap:13px}.pulse-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:#dfe9d6}.pulse-intro strong{font-size:11px;font-weight:700;display:block}.pulse-intro span{font-size:9px;color:#69806f;display:block;margin-top:4px}.pulse-metric{padding-left:24px;border-left:1px solid #cedbca}.pulse-metric span{font-size:10px;color:#576c5e;display:block;margin-bottom:5px}.pulse-metric strong{font-weight:600;font-size:24px;letter-spacing:-.7px}.pulse-metric small{font-size:11px;font-weight:400;color:#5e7464;margin-left:3px}.pulse-metric b{font-size:9px;font-weight:400;color:#297055;margin-left:8px}
+.section-intro{max-width:680px;margin:0 auto 33px;text-align:center}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#43816b}.section-intro h2{font-size:clamp(28px,3vw,40px);line-height:1.14;font-weight:600;letter-spacing:-1.6px;margin:12px 0 14px}.section-intro p{font-size:14px;line-height:1.8;color:#63766c;max-width:550px;margin:auto}
+.workflow{padding-block:68px 60px}.workflow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{background:#fff;border:1px solid #dfe5dc;border-radius:15px;overflow:hidden;box-shadow:0 4px 12px #263c2803}.feature-visual{height:172px;margin:12px 12px 0;background:#edf1e8;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}.feature-copy{padding:22px 24px 24px}.step{font-size:10px;font-weight:600;color:#487b62;letter-spacing:.07em}.feature-copy h3{font-size:20px;font-weight:600;letter-spacing:-.6px;margin:10px 0}.feature-copy p{font-size:12px;line-height:1.85;color:#61746a}.feature-tag{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;color:#367254;margin-top:17px}.feature-tag span{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#e8f3dc;font-size:9px}
+.ingest-window{width:83%;background:white;border-radius:9px;box-shadow:0 10px 22px #25422b13;padding:12px;border:1px solid #dbe4d6;transform:rotate(-3deg)}.window-header{display:flex;justify-content:space-between;gap:8px;font-size:8px;font-weight:700;margin-bottom:9px}.film{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.film div{height:42px;background:#3b7d6a;position:relative;overflow:hidden;border-radius:2px}.film div:before{content:"";position:absolute;inset:6px 10px;border:1px solid #d5e6d7;transform:skew(-12deg)}.film div:nth-child(even){background:#427b6f}.upload-track{height:4px;background:#edf1e8;border-radius:5px;margin-top:12px}.upload-track:after{content:"";display:block;width:100%;height:100%;background:#98b768;border-radius:5px}.upload-detail{display:flex;justify-content:space-between;font-size:8px;color:#70826f;margin-top:6px}
+.insight-window{width:82%;padding:12px 15px;background:#fff;border:1px solid #dae4d6;border-radius:9px;box-shadow:0 8px 20px #23452d0c}.insight-heading{font-size:9px;font-weight:600;display:flex;justify-content:space-between}.insight-heading span{font-size:8px;color:#37815a;background:#edf5e5;border-radius:3px;padding:2px 5px}.bar-row{display:flex;gap:8px;align-items:center;font-size:8px;margin-top:12px;color:#607564}.bar-row>span{width:48px}.bar-track{height:7px;background:#eef2e9;flex:1;border-radius:3px}.bar-track i{display:block;background:#a4c77a;height:100%;border-radius:3px}.bar-row:nth-child(3) i{background:#3d8d73}.insight-note{font-size:8px;color:#61785e;border-top:1px solid #e9eee5;margin-top:12px;padding-top:8px;line-height:1.5}
+.cta-section{background:#173d31;border-radius:21px;padding:40px 24px;position:relative;overflow:hidden;text-align:center;color:#fff}.cta-section:before,.cta-section:after{content:"";position:absolute;width:220px;height:320px;border:1px solid #ffffff0d;top:-100px;transform:rotate(32deg);pointer-events:none}.cta-section:before{left:-60px}.cta-section:after{right:-60px}.cta-section .eyebrow{color:#c4d8b4}.cta-section h2{font-size:clamp(28px,3vw,38px);font-weight:500;letter-spacing:-1.3px;margin:10px 0 12px}.cta-section p{font-size:13px;color:#c0d2c6;line-height:1.8;max-width:470px;margin:0 auto 23px}.cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.cta-section .btn-quiet{border-color:#ffffff35;color:#e3eddf}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:25px;font-size:10px;color:#688071}.footer-links{display:flex;gap:20px}.footer button{border:0;padding:0;background:none;font-size:inherit;color:inherit}.footer button:hover{text-decoration:underline}
+.skip{position:absolute;top:-100px;left:20px;z-index:100;background:var(--ink);color:white;padding:12px}.skip:focus{top:12px}
+dialog{color:var(--ink);background:#fbfcf8;border:1px solid #cedbc9;border-radius:18px;padding:28px;width:min(550px,calc(100% - 32px));max-height:90vh;overflow-y:auto;margin:auto;box-shadow:0 30px 100px #09231f50}dialog::backdrop{background:#15332d80;backdrop-filter:blur(5px)}dialog h2{font-size:25px;font-weight:600;letter-spacing:-.8px}dialog p{color:#5d7465;font-size:13px;line-height:1.8}dialog .close{width:30px;height:30px;border-radius:50%;border:1px solid #d6dfd1;background:transparent}dialog input[type=file]{font-size:12px;width:100%;padding:15px;background:#edf2e7;border:1px dashed #a4b89d;border-radius:8px;margin-block:15px}dialog input::file-selector-button{background:var(--ink);color:white;border:0;border-radius:5px;padding:8px 12px;margin-right:10px}dialog video{width:100%;max-height:280px;border-radius:8px;background:#10261f;margin-top:12px}.validation{font-size:12px!important;color:#ad392d!important}.file-info{font-size:12px;margin-top:10px;color:#315e46}body.modal-open{overflow:hidden}[hidden]{display:none!important}
+@media(min-width:1600px){.hero-main{padding-block:55px}.hero-copy{padding-left:12px}}
+@media(max-width:1100px){.shell{width:calc(100% - 48px)}.hero-main{gap:20px;padding:34px 25px}.hero-copy{padding:0}h1{font-size:50px;letter-spacing:-2.5px}.hero-actions{gap:9px}.hero-actions .btn{padding:13px 14px;font-size:12px;gap:12px}.hero-pulse{padding:22px 28px;gap:14px}.pulse-metric{padding-left:18px}.pulse-metric b{display:none}.feature-copy{padding:20px}.nav-links{gap:24px}}
+@media(max-width:850px){.hero-main{grid-template-columns:1fr;padding:32px;gap:30px}.hero-copy{max-width:580px}.hero-copy h1{font-size:55px;max-width:500px}.hero-description{max-width:460px}.preview-wrap{max-width:620px;width:100%;justify-self:center}.hero-pulse{grid-template-columns:repeat(3,1fr);gap:16px}.pulse-intro{grid-column:1/-1}.pulse-metric{padding-left:0;border:0}.workflow-grid{gap:12px}.feature-copy{padding:18px 16px}.feature-copy h3{font-size:18px}.feature-visual{height:150px;margin:8px 8px 0}.nav-links{gap:18px;font-size:12px}.brand{font-size:18px}.site-header{gap:16px}}
+@media(max-width:640px){.shell{width:calc(100% - 32px)}.site-header{height:auto;padding:18px 0 20px;flex-wrap:wrap;row-gap:17px}.nav-links{order:3;width:100%;justify-content:center;gap:30px}.site-header>.btn{font-size:11px;padding:10px 13px;gap:12px}.hero-surface{border-radius:18px}.hero-main{padding:27px 18px 22px;gap:26px}.hero-copy h1{font-size:clamp(38px,10vw,52px);line-height:1.06;letter-spacing:-2px;margin-top:20px}.hero-description{font-size:14px}.hero-actions{margin-top:22px}.hero-note{font-size:9px}.preview-wrap{padding:6px;border-radius:13px}.workspace-top{padding:10px}.workspace-title{font-size:10px}.workspace-sub{font-size:8px}.sample{font-size:8px;padding:4px 5px}.mode-toolbar{padding:7px 9px}.rally-number{font-size:8px}.segmented button{font-size:8px;padding:5px 7px}.court-stage>svg{aspect-ratio:1.5;object-fit:cover}.tracking-label{font-size:7px;top:8px;left:8px}.mini-stats{padding-block:11px}.mini-stat{padding-inline:8px}.mini-stat>span{font-size:8px}.mini-stat strong{font-size:21px}.mini-stat small{font-size:8px}.replay-bar{gap:8px;padding:9px}.time-label{font-size:8px}.preview-caption{font-size:8px}.preview-caption>span:last-child{display:none}.hero-pulse{padding:19px 20px;gap:18px 8px}.pulse-metric span{font-size:9px}.pulse-metric strong{font-size:23px}.pulse-metric small{font-size:9px}.workflow{padding-block:44px}.section-intro{text-align:left;margin-bottom:24px}.section-intro h2{font-size:31px;letter-spacing:-1.2px}.section-intro p{font-size:13px}.workflow-grid{grid-template-columns:1fr;gap:16px}.feature-visual{height:180px;margin:12px 12px 0}.feature-copy{padding:23px}.feature-copy h3{font-size:22px}.feature-copy p{font-size:13px}.feature-tag{font-size:11px}.ingest-window,.insight-window{max-width:290px}.cta-section{padding:32px 22px;border-radius:17px}.cta-section h2{font-size:30px}.footer{align-items:start;font-size:9px;gap:18px}.footer-links{gap:12px;flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Refined slate and athletic volt visual system. */
+:root{--paper:#f8fafc;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--lime:#a3e635;--teal:#0891b2;--dark:#0f172a}
+body{background:#f8fafc;color:var(--ink)}
+.hero-surface{border:0;border-radius:0;overflow:visible;background:transparent}
+.hero-main{padding:64px 0 66px;gap:clamp(32px,5vw,76px)}
+.hero-copy{padding:0}.pill{border:0;border-radius:0;padding:0;background:transparent;color:#334155}.dot{background:#84cc16}
+h1 em{color:#65a30d}.hero-description,.hero-note,.section-intro p,.feature-copy p{color:#475569}
+.brand-mark,.btn-dark,.play{background:#0f172a}.btn-dark:hover{background:#27364f}.btn-lime{background:#a3e635;color:#0f172a}.btn-quiet{border-color:#cbd5e1;color:#0f172a}.btn-quiet:hover{background:#e2e8f0}
+.nav-links,.preview-caption,.workspace-sub,.rally-number,.mini-stat>span,.mini-stat small,.pulse-metric span,.pulse-metric small,.pulse-intro span{color:#526377}
+.preview-wrap{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.workspace{border:1px solid #dbe4ee;box-shadow:0 18px 48px #0f172a14;border-radius:12px;background:#fff}
+.workspace-top,.mode-toolbar{background:#fff}.segmented{background:#f1f5f9}.segmented button{color:#475569}.segmented button[aria-pressed="true"]{color:#0f172a}
+.court-stage{background:#0f172a}.tracking-label{background:#0f172ae8;color:#e2e8f0}.tracking-label .dot{background:#a3e635}.replay-bar input{accent-color:#84cc16}
+.hero-pulse{width:100%;margin:0;background:transparent;border:0;border-top:1px solid #e2e8f0;padding:28px 0;gap:20px}
+.pulse-icon{background:#ecfccb;color:#3f6212}.pulse-metric{border-color:#e2e8f0}.pulse-metric b,.step,.feature-tag,.eyebrow{color:#4d7c0f}
+.workflow{padding-block:80px 72px}.feature-card{background:transparent;border:0;border-top:1px solid #cbd5e1;border-radius:0;box-shadow:none}
+.feature-visual{margin:16px 0 0;background:transparent;border-radius:0;height:170px}.feature-copy{padding:20px 0 10px}.feature-tag span{background:#ecfccb}
+.ingest-window{border-color:#e2e8f0;transform:none;box-shadow:0 8px 24px #0f172a0c}.film div{background:#334155}.film div:nth-child(even){background:#475569}.upload-track:after{background:#a3e635}.insight-window{border-color:#e2e8f0;box-shadow:0 8px 24px #0f172a0c}.bar-track i{background:#a3e635}.bar-row:nth-child(3) i{background:#06b6d4}
+.cta-section{border-radius:0;background:linear-gradient(135deg,#f1f5f9,#f7fee7);color:#0f172a;padding:60px 24px}.cta-section:before,.cta-section:after{border-color:#cbd5e155}.cta-section .eyebrow{color:#4d7c0f}.cta-section p{color:#475569}.cta-section .btn-quiet{border-color:#94a3b8;color:#0f172a}
+.footer{color:#64748b}dialog{background:white;color:#0f172a;border-color:#cbd5e1}dialog p{color:#475569}dialog input[type=file]{background:#f8fafc;border-color:#94a3b8}dialog input::file-selector-button{background:#0f172a}
+@media(max-width:850px){.hero-main{padding:42px 0;gap:30px}.hero-pulse{padding:22px 0}.pulse-metric{border:0;padding:0}.feature-visual{margin:16px 0 0}}
+@media(max-width:640px){.hero-main{padding:26px 0 32px}.hero-pulse{padding:20px 0;gap:18px 8px}.feature-visual{height:180px;margin:12px 0 0}.feature-copy{padding:20px 0}.cta-section{padding:44px 22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header shell">
+  <a class="brand" href="#" aria-label="CourtVision AI home"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M5 5c8 1 7 8 14 14M19 5C11 6 12 13 5 19" stroke="currentColor" stroke-width="1.5"/></svg><span>CourtVision<sup>AI</sup></span></a>
+  <nav class="nav-links" aria-label="Main navigation"><a href="#demo">The platform</a><a href="#workflow">How it works</a><a href="#start">Get started</a></nav>
+  <a class="btn btn-dark btn-small" data-upload href="/upload">Try your footage <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main" class="shell">
+<section class="hero-surface" aria-labelledby="hero-title">
+  <div class="hero-main">
+    <div class="hero-copy">
+      <span class="pill"><i class="dot"></i> A new perspective on your game</span>
+      <h1 id="hero-title">Placeholder<br>placeholder.<br><em>Placeholder.</em></h1>
+      <p class="hero-description">Placeholder text for the hero description. Replace this with your final CourtVision AI messaging.</p>
+      <div class="hero-actions"><a class="btn btn-dark" data-upload href="/upload">Explore your game <span aria-hidden="true">↗</span></a><button class="btn btn-quiet" id="watch-demo"><span aria-hidden="true">▷</span> Play the demo</button></div>
+      <div class="hero-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.5"/></svg> Your footage. Your perspective. No extra hardware.</div>
+    </div>
+    <div class="preview-wrap" id="demo">
+      <div class="workspace">
+        <div class="workspace-top"><div><div class="workspace-title"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor"/><path d="M2 8h12M8 2v12" stroke="currentColor"/></svg> Match workspace</div><p class="workspace-sub">Practice session · Singles · Hard court</p></div><span class="sample">Interactive demo</span></div>
+        <div class="mode-toolbar"><div class="segmented" role="group" aria-label="Court overlay"><button id="movement-mode" aria-pressed="true">Movement</button><button id="coverage-mode" aria-pressed="false">Court coverage</button></div><span class="rally-number">RALLY 014 / 028</span></div>
+        <div class="court-stage">
+          <span class="tracking-label"><i class="dot"></i> MOVEMENT OVERLAY</span>
+          <svg viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sample top-down tennis court showing player positions and movement trajectories">
+            <defs>
+              <pattern id="hud-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#334155" stroke-width=".6"/></pattern>
+              <radialGradient id="heat"><stop stop-color="#a3e635" stop-opacity=".6"/><stop offset="1" stop-color="#a3e635" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="720" height="400" fill="#0f172a"/><rect width="720" height="400" fill="url(#hud-grid)"/>
+            <rect x="205" y="42" width="310" height="316" rx="2" fill="#182b40" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M238 42V358M482 42V358M205 200H515M238 116H482M238 284H482M360 116V284" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+            <path d="M196 200H524" stroke="#e2e8f0" stroke-width="2.5"/>
+            <path d="M355 42h10M355 358h10" stroke="#e2e8f0" stroke-width="2"/>
+            <g id="movement-overlay">
+              <path d="M265 310C300 302 320 292 355 307S410 330 438 315" stroke="#a3e635" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+              <path d="M400 113C315 150 305 232 375 288" stroke="#22d3ee" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+              <circle cx="375" cy="288" r="10" stroke="#22d3ee" fill="none"/><path d="M359 288h32M375 272v32" stroke="#22d3ee" opacity=".65"/>
+            </g>
+            <g id="coverage-overlay" class="overlay-hidden"><ellipse cx="350" cy="314" rx="115" ry="42" fill="url(#heat)"/><ellipse cx="400" cy="113" rx="70" ry="30" fill="url(#heat)"/></g>
+            <g id="far-player" class="player" style="transform:translate(400px,113px)"><circle r="15" fill="#06b6d4" fill-opacity=".16" stroke="#22d3ee"/><circle r="6" fill="#22d3ee"/><rect x="20" y="-10" width="44" height="20" rx="4" fill="#1e293b" stroke="#334155"/><text x="28" y="4" fill="#cffafe" font-size="10" font-family="Arial">P02</text></g>
+            <g id="near-player" class="player" style="transform:translate(330px,310px)"><circle r="22" fill="#a3e635" fill-opacity=".12" stroke="#a3e635" stroke-opacity=".5"/><circle r="7" fill="#a3e635"/><path d="M0 -27V-44M-5 -39L0 -44L5 -39" fill="none" stroke="#a3e635" stroke-width="2"/><rect x="28" y="-10" width="44" height="20" rx="4" fill="#1e293b" stroke="#334155"/><text x="36" y="4" fill="#ecfccb" font-size="10" font-family="Arial">P01</text></g>
+            <circle id="ball" class="ball" style="transform:translate(375px,288px)" r="4" fill="white"/>
+            <text x="20" y="375" fill="#94a3b8" font-size="9" font-family="monospace">COURT MAPPING / XY</text>
+          </svg>
+          <span class="view-tag">TOP-DOWN VIEW / SAMPLE</span>
+        </div>
+        <div class="replay-bar"><button id="play" class="play" aria-label="Play sample rally">▶</button><input id="timeline" type="range" min="0" max="5" value="0" aria-label="Sample rally position"><span class="time-label"><span id="current-time">00:00</span> / 00:10</span></div>
+        <div class="mini-stats"><div class="mini-stat"><span>Recovery time</span><strong><span id="recovery">0.82</span><small>s</small></strong></div><div class="mini-stat"><span>Split-step timing</span><strong><span id="split">+42</span><small>ms</small></strong></div><div class="mini-stat"><span>Lateral coverage</span><strong><span id="coverage">3.4</span><small>m</small></strong></div></div>
+      </div>
+      <div class="preview-caption"><span>Sample replay · Illustrative data, not a measured result</span><span>↔ Scrub to explore</span></div>
+    </div>
+  </div>
+</section>
+  <section class="hero-pulse" aria-label="Sample rally summary">
+    <div class="pulse-intro"><div class="pulse-icon" aria-hidden="true">↗</div><div><strong>The rally at a glance</strong><span>From the sample above</span></div></div>
+    <div class="pulse-metric"><span>Rally duration</span><strong>12.8<small>sec</small></strong><b>8-shot exchange</b></div>
+    <div class="pulse-metric"><span>Speed differential</span><strong>+2.4<small>km/h</small></strong><b>P1 vs. P2</b></div>
+    <div class="pulse-metric"><span>In-court shots</span><strong>7<small>/ 8</small></strong><b>Sample rally</b></div>
+  </section>
+
+<section id="workflow" class="workflow" aria-labelledby="workflow-title">
+  <div class="section-intro"><span class="eyebrow">A simpler way to see more</span><h2 id="workflow-title">From your camera.<br>To your next breakthrough.</h2><p>One connected workspace, from the footage you already have to the details you might have missed.</p></div>
+  <div class="workflow-grid">
+    <article class="feature-card"><div class="feature-visual" aria-hidden="true"><div class="ingest-window"><div class="window-header"><span>◉ practice_rally.mp4</span><span style="color:#548854">✓ Ready</span></div><div class="film"><div></div><div></div><div></div><div></div><div></div></div><div class="upload-track"></div><div class="upload-detail"><span>Video prepared</span><span>00:48 · 1080p</span></div></div></div><div class="feature-copy"><span class="step">01 / BRING YOUR FOOTAGE</span><h3>Placeholder heading</h3><p>Placeholder text for the video ingestion feature description.</p><div class="feature-tag"><span>✓</span> Preview videos locally</div></div></article>
+    <article class="feature-card"><div class="feature-visual" aria-hidden="true"><svg viewBox="0 0 350 170" style="height:100%;width:100%"><defs><radialGradient id="mini-heat"><stop stop-color="#c5e77c" stop-opacity=".9"/><stop offset="1" stop-color="#c5e77c" stop-opacity="0"/></radialGradient></defs><rect x="69" y="16" width="212" height="138" rx="4" fill="#1e293b"/><path d="M82 27H268V143H82ZM104 27V143M246 27V143M82 85H268M104 57H246M104 113H246M175 57V113" stroke="#94a3b8" fill="none" stroke-width="1"/><ellipse cx="167" cy="129" rx="48" ry="19" fill="url(#mini-heat)"/><path d="M126 125Q155 102 181 124T228 128" stroke="#a3e635" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle cx="181" cy="124" r="4" fill="#d9f99d"/><circle cx="203" cy="42" r="4" fill="#22d3ee"/><rect x="227" y="102" width="75" height="25" rx="5" fill="white" stroke="#dce7da"/><text x="237" y="118" fill="#334155" font-size="8">COURT MAPPED</text></svg></div><div class="feature-copy"><span class="step">02 / REVEAL THE MOVEMENT</span><h3>Placeholder heading</h3><p>Placeholder text for the spatial tracking feature description.</p><div class="feature-tag"><span>↗</span> Spatial tracking concept</div></div></article>
+    <article class="feature-card"><div class="feature-visual" aria-hidden="true"><div class="insight-window"><div class="insight-heading">Movement review <span>SAMPLE</span></div><div class="bar-row"><span>Recovery</span><div class="bar-track"><i style="width:82%"></i></div><b>0.82s</b></div><div class="bar-row"><span>Coverage</span><div class="bar-track"><i style="width:64%"></i></div><b>3.4m</b></div><div class="insight-note">↗ Review the return to position after contact.</div></div></div><div class="feature-copy"><span class="step">03 / FIND YOUR NEXT FOCUS</span><h3>Placeholder heading</h3><p>Placeholder text for the movement review feature description.</p><div class="feature-tag"><span>↗</span> Insight workspace concept</div></div></article>
+  </div>
+</section>
+
+<section id="start" class="cta-section" aria-labelledby="cta-title"><span class="eyebrow">Placeholder section label</span><h2 id="cta-title">Placeholder call to action</h2><p>Placeholder text for the closing call to action.</p><div class="cta-actions"><a class="btn btn-lime" data-upload href="/upload">Choose a video <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#demo">Explore the demo</a></div></section>
+</main>
+<footer class="footer shell"><span>© 2026 CourtVision AI · A clearer view of your game.</span><div class="footer-links"><button id="privacy-open">Privacy</button><a href="#workflow">About the prototype</a></div></footer>
+
+<dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="flex items-center justify-between gap-4"><h2 id="privacy-title">Your video and this prototype.</h2><button class="close" data-close aria-label="Close privacy information">×</button></div><p class="mt-5">The upload page previews your video in your browser. When you choose to upload it, the file is sent to the local Python API and saved on this computer.</p><p class="mt-3">The court illustration and metrics on this page use sample data. Uploaded footage is not yet analyzed automatically.</p><button class="btn btn-dark btn-small mt-5" data-close>Got it</button></dialog>
+
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const frames = [
+    {x:330,y:310,bx:375,by:288,r:"0.82",s:"+42",c:"3.4"},
+    {x:375,y:315,bx:440,by:124,r:"0.76",s:"+35",c:"4.1"},
+    {x:438,y:315,bx:465,by:290,r:"0.71",s:"+28",c:"5.2"},
+    {x:380,y:307,bx:275,by:133,r:"0.68",s:"+24",c:"5.8"},
+    {x:320,y:313,bx:260,by:288,r:"0.74",s:"+31",c:"6.4"},
+    {x:265,y:310,bx:365,by:125,r:"0.79",s:"+38",c:"7.2"}
+  ];
+  let index = 0, timer = null;
+  function renderFrame() {
+    const f = frames[index];
+    byId("near-player").style.transform = "translate(" + f.x + "px," + f.y + "px)";
+    byId("far-player").style.transform = "translate(" + (730-f.x) + "px,113px)";
+    byId("ball").style.transform = "translate(" + f.bx + "px," + f.by + "px)";
+    byId("recovery").textContent = f.r;
+    byId("split").textContent = f.s;
+    byId("coverage").textContent = f.c;
+    byId("timeline").value = index;
+    byId("current-time").textContent = "00:" + String(index*2).padStart(2,"0");
+  }
+  function stop() {
+    clearInterval(timer); timer = null;
+    byId("play").textContent = "▶";
+    byId("play").setAttribute("aria-label","Play sample rally");
+  }
+  function play() {
+    if (timer) { stop(); return; }
+    byId("play").textContent = "Ⅱ";
+    byId("play").setAttribute("aria-label","Pause sample rally");
+    timer = setInterval(() => { index = (index+1)%frames.length; renderFrame(); }, 2000);
+  }
+  byId("play").addEventListener("click",play);
+  byId("timeline").addEventListener("input",event => {stop(); index = Number(event.target.value);renderFrame();});
+  byId("watch-demo").addEventListener("click",() => {
+    byId("demo").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"center"});
+    byId("play").focus({preventScroll:true});
+    if (!timer) play();
+  });
+  function setMode(coverage) {
+    byId("coverage-mode").setAttribute("aria-pressed",String(coverage));
+    byId("movement-mode").setAttribute("aria-pressed",String(!coverage));
+    byId("movement-overlay").classList.toggle("overlay-hidden",coverage);
+    byId("coverage-overlay").classList.toggle("overlay-hidden",!coverage);
+    document.querySelector(".tracking-label").lastChild.textContent = coverage ? " COURT COVERAGE" : " MOVEMENT OVERLAY";
+  }
+  byId("coverage-mode").addEventListener("click",()=>setMode(true));
+  byId("movement-mode").addEventListener("click",()=>setMode(false));
+  const dialogs = document.querySelectorAll("dialog");
+  function openDialog(id) { stop();byId(id).showModal();document.body.classList.add("modal-open"); }
+  if (location.protocol === "file:") document.querySelectorAll("[data-upload]").forEach(link => { link.href = "http://localhost:3000/upload"; });
+  byId("privacy-open").addEventListener("click",()=>openDialog("privacy-dialog"));
+  document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click",()=>button.closest("dialog").close()));
+  dialogs.forEach(dialog => dialog.addEventListener("close",()=>document.body.classList.remove("modal-open")));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  window.addEventListener("pagehide",stop);
+})();
+</script>
+</body>
+</html>
+

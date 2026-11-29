@@ -16,7 +16,7 @@ export default function Home() {
           <p className="hero-kicker">THE NEXT DIMENSION OF YOUR GAME</p>
           <h1>Performance.<br />Decoded.<br /><span>Point by point.</span></h1>
           <p className="hero-description">Beyond the scoreline lies a different game. Explore the movement, timing, and decisions that shape every rally with CourtVision AI.</p>
-          <div className="hero-actions"><Link className="primary-action" href="/upload">Upload a match <span aria-hidden="true">↗</span></Link><a className="secondary-action" href="#telemetry"><span aria-hidden="true">▷</span> Explore telemetry</a></div>
+          <div className="hero-actions"><Link className="primary-action" href="/upload">Upload a match <span aria-hidden="true">↗</span></Link><a className="secondary-action" href="#telemetry"><span aria-hidden="true">▷</span> Explore telemetry</a><a className="secondary-action" href="/courtvision-redesign.html">Preview new design ↗</a></div>
           <div className="micro-stats"><span><b>2D</b> Court mapping</span><i /><span><b>Frame-level</b> Movement review</span></div>
           <p className="preview-note">Interactive product preview · Analysis integration in development</p>
         </div>
