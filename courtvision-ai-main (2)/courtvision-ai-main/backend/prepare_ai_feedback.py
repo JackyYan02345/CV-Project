@@ -1,4 +1,9 @@
-"""prepare an evidence-based feedback prompt from a shot summary."""
+"""
+Prepare a short, personalized tennis-coaching prompt.
+
+The script reads one saved shot summary and its tracking data.
+It prepares a prompt for Gemini but does not contact the API.
+"""
 
 import argparse
 import json
@@ -8,9 +13,9 @@ import movement_facts
 
 
 def parse_arguments():
-    """read the path to one saved shot summary."""
+    """Read the shot summary, output path, and optional player age."""
     parser = argparse.ArgumentParser(
-        description="Prepare an evidence-based tennis feedback prompt."
+        description="Prepare a personalized coaching prompt."
     )
 
     parser.add_argument(
@@ -20,11 +25,31 @@ def parse_arguments():
         help="Path to a shot_summary.json file.",
     )
 
-    return parser.parse_args()
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help=(
+            "Optional path for the prompt. By default, save it "
+            "beside the shot summary."
+        ),
+    )
+
+    parser.add_argument(
+        "--age",
+        type=int,
+        help="Optional player age, used to adjust the language.",
+    )
+
+    args = parser.parse_args()
+
+    if args.age is not None and not 1 <= args.age <= 120:
+        parser.error("--age must be between 1 and 120.")
+
+    return args
 
 
 def load_summary(path):
-    """load and validate the shot summary."""
+    """Read and validate the saved shot summary."""
     if not path.is_file():
         raise FileNotFoundError(f"Shot summary not found: {path}")
 
@@ -41,21 +66,20 @@ def load_summary(path):
         "limitations",
     ]
 
-    missing = [
+    missing_keys = [
         key for key in required_keys
         if key not in summary
     ]
 
-    if missing:
+    if missing_keys:
         raise ValueError(
-            f"The shot summary is missing these fields: {missing}"
+            f"The shot summary is missing: {missing_keys}"
         )
 
     return summary
 
 
 def main():
-    """prepare the evidence-based feedback prompt."""
     args = parse_arguments()
     summary = load_summary(args.summary)
 
@@ -64,7 +88,8 @@ def main():
     start_seconds = positions["start"]["time_seconds"]
     end_seconds = positions["after_contact"]["time_seconds"]
 
-    # refresh facts so older summaries include ankle separation.
+    # Recalculate the facts from this shot's saved tracking data.
+    # The AI receives these as supporting evidence.
     calculated_facts = movement_facts.build_facts(summary)
 
     evidence = {
@@ -84,54 +109,76 @@ def main():
         allow_nan=False,
     )
 
-    prompt = f"""Analyze the near player's movement in the attached video.
+    if args.age is None:
+        audience = (
+            "Use clear, encouraging language that a young player "
+            "could understand."
+        )
+    else:
+        audience = (
+            f"The player is {args.age} years old. "
+            "Choose language appropriate for that age."
+        )
 
-Focus on the interval from approximately {start_seconds:.2f} seconds
-to {end_seconds:.2f} seconds. The near player is the player closest
-to the camera.
+    prompt = f"""You are helping a tennis player improve their footwork.
 
-Use the tracking evidence below as approximate supporting information.
-The event frames are review anchors, and their exact timing may differ.
-A missing value means the measurement was unavailable.
+Watch the near player, the player closest to the camera, in the
+attached video from approximately {start_seconds:.2f} seconds to
+{end_seconds:.2f} seconds.
 
-Respond in four parts:
+Use the tracking evidence below to help interpret what happens.
+The measurements are approximate. Bounce and contact frames are
+review anchors and may not mark the exact event.
 
-1. Observations
-   Describe up to three things you can see about the player's position
-   and movement. For each observation, give the approximate time or
-   frame and explain whether it is supported by the video, tracking
-   evidence, or both.
+{audience}
 
-2. Uncertainty
-   Identify any disagreement between the video and measurements.
-   Say when the clip or evidence does not support a conclusion.
+Give the player brief, natural coaching feedback in this format:
 
-3. Coaching question
-   Offer at most one question or tentative suggestion for a coach to
-   investigate. Explain what additional context would help evaluate it.
+Try this:
+Give one specific, practical action the player can try.
 
-4. Evidence used
-   List the specific measurements and video moments you relied on.
+Why:
+Give one short reason connected to something the player actually
+did in this video. Explain how the action could help in that
+situation.
 
-The ankle-separation values compare the two projected ankle positions
-at individual frames. They do not establish whether either foot is
-planted. Do not infer a wider or narrower stance from the movement
-of only one ankle.
+Keep the total response to approximately 50 words or fewer.
+Speak directly to the player. Avoid technical terms unless they are
+easy to understand. Do not include timestamps, frame numbers, or
+precise distances in the player-facing answer.
 
-Do not infer the player's intentions, exact foot-ground contact,
-shot quality, or tactical success unless the evidence supports it.
-Do not assume a movement is correct or incorrect based on one shot.
+Only suggest a correction when the video and available evidence
+reasonably support it. Do not claim that a foot was planted, that
+the player was too close to the ball, or that a step caused a
+particular result unless you can see enough to support that claim.
+
+Projected ankle positions and separation do not establish exact
+foot-ground contact. A missing measurement means unavailable,
+not zero. Do not infer tactical intent or shot quality from
+tracking numbers alone.
+
+A correction is not required. If no specific footwork issue is
+clearly supported, say so briefly and suggest reviewing more footage
+before drawing conclusions. Do not invent a problem to provide advice.
+
+A single shot cannot establish a recurring habit. If the evidence is
+too unclear, say briefly that more footage is needed.
 
 TRACKING EVIDENCE:
 
 {evidence_text}
 """
 
-    # keep any earlier prompt unchanged.
-    output_path = (
-        args.summary.parent / "ai_feedback_prompt_with_separation.txt"
-    )
+    if args.output is None:
+        output_path = (
+            args.summary.parent / "personalized_coaching_prompt.txt"
+        )
+    else:
+        output_path = args.output
 
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Protect existing prompts from being silently overwritten.
     with output_path.open("x", encoding="utf-8") as file:
         file.write(prompt)
 
@@ -140,7 +187,7 @@ TRACKING EVIDENCE:
         f"Review interval: "
         f"{start_seconds:.2f}–{end_seconds:.2f} seconds"
     )
-    print(f"Saved prompt: {output_path}")
+    print(f"Saved coaching prompt: {output_path}")
 
 
 if __name__ == "__main__":
